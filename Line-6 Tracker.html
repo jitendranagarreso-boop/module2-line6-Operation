@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+(function(){
+var ns="artifact:0cab7971-369d-4c3a-8038-9f4119ab795f:";
+var store={};
+var shim={
+  get length(){return Object.keys(store).length;},
+  key:function(n){return Object.keys(store)[n]??null;},
+  getItem:function(k){return Object.prototype.hasOwnProperty.call(store,k)?store[k]:null;},
+  setItem:function(k,v){
+    store[k]=String(v);
+    try{if(window.parent!==window)window.parent.postMessage({type:'iframe-ls-set',ns:ns,key:k,value:String(v)},'*');}catch(e){}
+  },
+  removeItem:function(k){
+    delete store[k];
+    try{if(window.parent!==window)window.parent.postMessage({type:'iframe-ls-remove',ns:ns,key:k},'*');}catch(e){}
+  },
+  clear:function(){
+    Object.keys(store).forEach(function(k){delete store[k];});
+    try{if(window.parent!==window)window.parent.postMessage({type:'iframe-ls-clear',ns:ns},'*');}catch(e){}
+  }
+};
+var ok=false;
+try{Object.defineProperty(window,'localStorage',{get:function(){return shim;},configurable:true,enumerable:true});ok=(window.localStorage===shim);}catch(e){}
+if(!ok){try{Object.defineProperty(window,'localStorage',{value:shim,writable:true,configurable:true,enumerable:true});ok=(window.localStorage===shim);}catch(e){}}
+if(!ok){try{Object.defineProperty(Object.getPrototypeOf(window),'localStorage',{get:function(){return shim;},configurable:true,enumerable:true});}catch(e){}}
+window.addEventListener('message',function(e){
+  if(!e.data||e.data.type!=='iframe-ls-hydrate'||e.data.ns!==ns)return;
+  var fresh=e.data.data;
+  if(fresh&&typeof fresh==='object'){
+    Object.keys(store).forEach(function(k){delete store[k];});
+    Object.keys(fresh).forEach(function(k){store[k]=String(fresh[k]);});
+  }
+});
+try{if(window.parent!==window)window.parent.postMessage({type:'iframe-ls-ready',ns:ns},'*');}catch(e){}
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jitendranagar_tracker</title>
+<style>
+  :root{
+    --bg:#fefcfa;
+    --panel:#0f172a;
+    --panel-2:#111827;
+    --panel-3:#162032;
+    --panel-4:#1e293b;
+    --border:#334155;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --white:#ffffff;
+    --blue:#3b82f6;
+    --purple:#8b5cf6;
+    --pink:#ec4899;
+    --amber:#f59e0b;
+    --green:#22c55e;
+    --cyan:#06b6d4;
+    --red:#ef4444;
+    --lime:#84cc16;
+    --orange:#f97316;
+    --violet:#a855f7;
+    --teal:#14b8a6;
+    --indigo:#6366f1;
+    --rose:#e11d48;
+    --sky:#0ea5e9;
+    --cyan2:#22d3ee;
+    --input-blue:rgba(59,130,246,.14);
+    --input-green:rgba(34,197,94,.14);
+    --shadow:0 1px 3px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#0a0a0a;
+    font-family:"Calibri","Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;
+    line-height:20px;
+    letter-spacing:-0.005em;
+  }
+  .wrap{
+    padding:16px;
+    max-width:100%;
+  }
+  .header{
+    background:var(--panel);
+    color:var(--white);
+    border:1px solid #1f2937;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .title{
+    font-size:20px;
+    line-height:28px;
+    font-weight:700;
+    margin:0;
+  }
+  .subtitle{
+    margin-top:2px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:20px;
+    font-weight:400;
+  }
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .datetime{
+    color:#cbd5e1;
+    font-size:13px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .export-btn{
+    border:1px solid #475569;
+    background:#1e293b;
+    color:#fff;
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+  }
+  .export-btn:hover{background:#243247}
+  .kpis{
+    margin-top:16px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  .kpi{
+    background:linear-gradient(180deg,#172554 0%, #0f172a 100%);
+    border:1px solid #334155;
+    border-radius:12px;
+    box-shadow:0 1px 3px rgba(0,0,0,.08), 0 0 0 1px rgba(59,130,246,.08) inset, 0 0 18px rgba(59,130,246,.08);
+    
+    padding:18px 20px;
+    color:#fff;
+    min-height:92px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .kpi-icon{
+    width:38px;height:38px;border-radius:10px;
+    display:grid;place-items:center;
+    background:rgba(59,130,246,.14);
+    color:#bfdbfe;
+    flex:0 0 auto;
+  }
+  .kpi-label{
+    color:#c9b8e6;
+    font-size:13px;
+    line-height:18px;
+    font-weight:400;
+  }
+  .kpi-value{
+    margin-top:4px;
+    font-size:24px;
+    line-height:30px;
+    font-weight:700;
+    color:#fff;
+    font-variant-numeric:tabular-nums;
+  }
+  .filters{
+    margin-top:16px;
+    background:var(--panel);
+    border:1px solid #1f2937;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    padding:14px 16px;
+    display:grid;
+    grid-template-columns:220px minmax(220px,1fr) auto;
+    gap:12px;
+    align-items:center;
+  }
+  .control{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .control label{
+    color:#cbd5e1;
+    font-size:12px;
+    line-height:16px;
+    font-weight:500;
+  }
+  .control select,.control input{
+    width:100%;
+    height:38px;
+    border-radius:10px;
+    border:1px solid #475569;
+    background:#0b1220;
+    color:#fff;
+    padding:0 12px;
+    outline:none;
+    font-size:13px;
+  }
+  .control select:focus,.control input:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(59,130,246,.18);
+  }
+  .clear-btn{
+    align-self:end;
+    height:38px;
+    border-radius:10px;
+    border:1px solid #475569;
+    background:#1e293b;
+    color:#fff;
+    padding:0 14px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+  }
+  .clear-btn:hover{background:#243247}
+  .table-card,.legend-card,.status-card{
+    margin-top:16px;
+    background:var(--panel);
+    border:1px solid #1f2937;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .table-scroll{
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  table{
+    border-collapse:separate;
+    border-spacing:0;
+    min-width:2920px;
+    width:max-content;
+    color:var(--text);
+    font-size:11px;
+    line-height:14px;
+  }
+  thead th{
+    position:sticky;
+    top:0;
+    z-index:3;
+    background:#0b1220;
+  }
+  th,td{
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:0;
+    text-align:center;
+    vertical-align:middle;
+  }
+  .machine-head,.machine-cell{
+    position:sticky;
+    left:0;
+    z-index:4;
+    width:220px;
+    min-width:220px;
+    max-width:220px;
+    text-align:left;
+    padding:10px 12px;
+    background:var(--panel-4);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+  }
+  .machine-head{
+    z-index:6;
+    background:#111827;
+  }
+  .stage-head{
+    min-width:88px;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:8px 6px;
+    border-top:4px solid var(--blue);
+    background:#111827;
+  }
+  .sub-head{
+    background:#0f172a;
+    color:#cbd5e1;
+    font-size:11px;
+    font-weight:700;
+    padding:6px 0;
+  }
+  .sub-head .stack{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+  }
+  .sub-head .ab{
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+  }
+  .sub-head .mini{
+    color:#94a3b8;
+    font-size:10px;
+    font-weight:500;
+  }
+  tbody tr:nth-child(odd) td{background:var(--panel-4)}
+  tbody tr:nth-child(even) td{background:var(--panel-3)}
+  tbody tr:nth-child(odd) .machine-cell{background:var(--panel-4)}
+  tbody tr:nth-child(even) .machine-cell{background:var(--panel-3)}
+  tbody tr:hover td{background:#22324a}
+  tbody tr:hover .machine-cell{background:#22324a}
+  .machine-cell-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .machine-name{
+    white-space:normal;
+    line-height:15px;
+  }
+  .progress-track{
+    width:100%;
+    height:3px;
+    background:#334155;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:var(--green);
+    transition:width .2s ease;
+  }
+  .status-mini{
+    display:flex;
+    gap:4px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .status-seg{
+    height:6px;
+    border-radius:999px;
+    transition:width .2s ease;
+  }
+  .status-complete{background:var(--green)}
+  .status-progress{background:var(--amber)}
+  .status-not{background:#64748b}
+  .cell-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    padding:4px;
+    min-width:44px;
+  }
+  .mini-input{
+    width:45px;
+    height:22px;
+    border-radius:6px;
+    border:1px solid #475569;
+    background:#0b1220;
+    color:#fff;
+    text-align:center;
+    font-size:11px;
+    outline:none;
+    transition:.2s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .mini-input.plan{background:var(--input-blue)}
+  .mini-input.actual{background:var(--input-green)}
+  .mini-input:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(59,130,246,.18);
+  }
+  .mini-input::-webkit-outer-spin-button,
+  .mini-input::-webkit-inner-spin-button{margin:0}
+  .mini-input.complete{
+    background:rgba(34,197,94,.95);
+    border-color:#16a34a;
+    color:#052e16;
+    font-weight:700;
+  }
+  .mini-input.progress{
+    background:rgba(245,158,11,.95);
+    border-color:#d97706;
+    color:#3b2200;
+    font-weight:700;
+  }
+  .legend-card,.status-card{
+    padding:16px;
+  }
+  .section-title{
+    font-size:15px;
+    line-height:22px;
+    font-weight:600;
+    color:#fff;
+    margin:0 0 12px 0;
+  }
+  .legend{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#cbd5e1;
+    font-size:13px;
+  }
+  .swatch{
+    width:12px;height:12px;border-radius:999px;
+  }
+  .status-grid{
+    display:grid;
+    grid-template-columns:220px minmax(180px,1fr) auto;
+    gap:10px 14px;
+    align-items:center;
+  }
+  .status-machine{
+    color:#e5e7eb;
+    font-size:12px;
+    line-height:16px;
+    font-weight:500;
+  }
+  .status-bar{
+    height:10px;
+    background:#0b1220;
+    border:1px solid #334155;
+    border-radius:999px;
+    overflow:hidden;
+    display:flex;
+  }
+  .status-bar > div{
+    height:100%;
+    transition:width .2s ease;
+  }
+  .status-counts{
+    color:#94a3b8;
+    font-size:11px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters{grid-template-columns:1fr}
+    .header{flex-direction:column;align-items:flex-start}
+    .header-right{width:100%;justify-content:space-between}
+  }
+  @media (max-width:480px){
+    .wrap{padding:12px}
+    .kpis{grid-template-columns:1fr}
+    .title{font-size:18px;line-height:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1 class="title">RIL_Module2_Line6_Dashboard</h1>
+      <div class="subtitle">Jitendra Nagar</div>
+    </div>
+    <div class="header-right">
+      <button class="export-btn" id="exportBtn" type="button">Export CSV</button>
+      <div class="datetime" id="dateTime">—</div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M7 16V8m5 8V5m5 11v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Line Planned</div>
+        <div class="kpi-value" id="kpiTotalPlanned">0</div>
+      </div>
+    </div>
+
+<div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M7 16V8m5 8V5m5 11v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Planned A</div>
+        <div class="kpi-value" id="kpiPlannedA">0</div>
+      </div>
+    </div>
+   
+    <div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M7 16V8m5 8V5m5 11v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Planned B</div>
+        <div class="kpi-value" id="kpiPlannedB">0</div>
+      </div>
+    </div>
+
+<div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19h16M7 16V8m5 8V5m5 11v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Line Actual</div>
+        <div class="kpi-value" id="kpiTotalActual">0</div>
+      </div>
+    </div>
+
+
+ <div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Actual A</div>
+        <div class="kpi-value" id="kpiActualA">0</div>
+      </div>
+    </div>
+
+
+    <div class="kpi">
+      <div class="kpi-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="kpi-label">Total Actual B</div>
+        <div class="kpi-value" id="kpiActualB">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="control">
+      <label for="stageFilter">Filter by Stage</label>
+      <select id="stageFilter">
+        <option value="">All Stages</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="machineSearch">Search Machine</label>
+      <input id="machineSearch" type="text" placeholder="Type machine name" />
+    </div>
+    <button class="clear-btn" id="clearFilters" type="button">Clear Filters</button>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table id="trackerTable">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="legend-card">
+    <h2 class="section-title">Legend</h2>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:#22c55e"></span>Green = Complete</div>
+      <div class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Amber = In Progress</div>
+      <div class="legend-item"><span class="swatch" style="background:#64748b"></span>Gray = Not Started</div>
+    </div>
+  </div>
+
+  <div class="status-card">
+    <h2 class="section-title">Status Summary</h2>
+    <div class="status-grid" id="statusSummary"></div>
+  </div>
+</div>
+
+<script>
+const machines = [
+"1st Glass Loader & Layup",
+"1st EVA Cutting M/C",
+"1st EVA Flattening M/C",
+"MXW Stringer",
+"XN-6000 Stringer",
+"XN-10000 Stringer",
+"Auto Layup",
+"Auto Bussing",
+"Auto String Taping",
+"Strip Tool",
+"2nd EVA Cutting M/C",
+"2nd Glass Loader & Layup",
+"ICB Bending & Patch Insertion",
+"EL Tester - Prelam",
+"G2G Edge Sealing",
+"Rework Station",
+"Laminator",
+"Edge Tape Removing M/C",
+"Auto Trimming",
+"EL Tester - Postlam",
+"Visual Inspection",
+"ICB Lid Pickup & Teflon Patch",
+"Backsheet Glue Dispensing M/C",
+"JB Preparation & Mounting",
+"JB Soldering",
+"Framing M/C",
+"Potting & Glue Filling Inspection",
+"Curing Line Loader & Unloader",
+"Corner Filling",
+"JB Lid Mounting",
+"JB Loading & Unloading Return Line",
+"Flipping M/C",
+"IV Flasher",
+"Final EL",
+"HI-POT",
+"VOC",
+"RFID & Labelling",
+"Barcode Verification",
+"Corner Protector Insertion",
+"Auto Palletizing",
+"Conveyors, Buffer & Lifter"
+];
+
+const stages = [
+"Machine status","Move-In","Position Setting","Hook-Up","Mechanical Installation","Electrical Installation","Power ON","Software Installation","Internal Testing","MES","Interfacing","STO","Process Tuning","SAT","Ramp-up","IAT"
+];
+
+const stageColors = ["#3b82f6","#8b5cf6","#ec4899","#f59e0b","#10b981","#06b6d4","#ef4444","#84cc16","#f97316","#a855f7","#14b8a6","#6366f1","#e11d48","#0ea5e9","#22d3ee"];
+const LS = "jioai_module_maintenance_passdown_tracker_";
+
+function save(id,v){ try{ localStorage.setItem(LS+id,v); }catch(e){} }
+function load(id){ try{ return localStorage.getItem(LS+id) || ""; }catch(e){ return ""; } }
+
+const thead = document.getElementById('thead');
+const tbody = document.getElementById('tbody');
+const stageFilter = document.getElementById('stageFilter');
+const machineSearch = document.getElementById('machineSearch');
+const statusSummary = document.getElementById('statusSummary');
+
+function buildStageFilter(){
+  stages.forEach((s,i)=>{
+    const opt=document.createElement('option');
+    opt.value=String(i);
+    opt.textContent=s;
+    stageFilter.appendChild(opt);
+  });
+}
+
+function buildHeader(){
+  const row1 = document.createElement('tr');
+  const machineHead = document.createElement('th');
+  machineHead.className = 'machine-head';
+  machineHead.rowSpan = 2;
+  machineHead.textContent = 'Machine';
+  row1.appendChild(machineHead);
+
+  stages.forEach((stage, i)=>{
+    const th = document.createElement('th');
+    th.className = 'stage-head stage-col-' + i;
+    th.colSpan = 2;
+    th.textContent = stage;
+    th.style.borderTopColor = stageColors[i];
+    row1.appendChild(th);
+  });
+
+  const row2 = document.createElement('tr');
+  stages.forEach((stage, i)=>{
+    ['A','B'].forEach(ab=>{
+      const th = document.createElement('th');
+      th.className = 'sub-head stage-sub-' + i;
+      th.dataset.stageIndex = i;
+      th.innerHTML = '<div class="stack"><div class="ab">'+ab+'</div><div class="mini">Planned</div><div class="mini">Actual</div></div>';
+      row2.appendChild(th);
+    });
+  });
+
+  thead.appendChild(row1);
+  thead.appendChild(row2);
+}
+
+function inputId(machineIndex, stageIndex, ab, type){
+  return `m${machineIndex}_s${stageIndex}_${ab}_${type}`;
+}
+
+function buildBody(){
+  machines.forEach((machine, mi)=>{
+    const tr = document.createElement('tr');
+    tr.dataset.machine = machine.toLowerCase();
+
+    const machineTd = document.createElement('td');
+    machineTd.className = 'machine-cell';
+    const wrap = document.createElement('div');
+    wrap.className = 'machine-cell-wrap';
+
+    const name = document.createElement('div');
+    name.className = 'machine-name';
+    name.textContent = machine;
+
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'progress-track';
+    const progressFill = document.createElement('div');
+    progressFill.className = 'progress-fill';
+    progressFill.id = `progress_${mi}`;
+    progressTrack.appendChild(progressFill);
+
+    const statusMini = document.createElement('div');
+    statusMini.className = 'status-mini';
+    statusMini.id = `statusmini_${mi}`;
+
+    wrap.appendChild(name);
+    wrap.appendChild(progressTrack);
+    wrap.appendChild(statusMini);
+    machineTd.appendChild(wrap);
+    tr.appendChild(machineTd);
+
+    stages.forEach((stage, si)=>{
+      ['A','B'].forEach(ab=>{
+        const td = document.createElement('td');
+        td.dataset.stageIndex = si;
+        td.className = `stage-cell stage-${si}`;
+        const cellWrap = document.createElement('div');
+        cellWrap.className = 'cell-wrap';
+
+        const plan = document.createElement('input');
+        plan.type = 'number';
+        plan.min = '0';
+        plan.step = '1';
+        plan.className = 'mini-input plan';
+        plan.placeholder = '';
+        plan.id = inputId(mi,si,ab,'planned');
+        plan.dataset.machineIndex = mi;
+        plan.dataset.stageIndex = si;
+        plan.dataset.ab = ab;
+        plan.dataset.type = 'planned';
+        plan.value = load(plan.id);
+
+        const actual = document.createElement('input');
+        actual.type = 'number';
+        actual.min = '0';
+        actual.step = '1';
+        actual.className = 'mini-input actual';
+        actual.placeholder = '';
+        actual.id = inputId(mi,si,ab,'actual');
+        actual.dataset.machineIndex = mi;
+        actual.dataset.stageIndex = si;
+        actual.dataset.ab = ab;
+        actual.dataset.type = 'actual';
+        actual.value = load(actual.id);
+
+        plan.addEventListener('input', onInputChange);
+        actual.addEventListener('input', onInputChange);
+
+        cellWrap.appendChild(plan);
+        cellWrap.appendChild(actual);
+        td.appendChild(cellWrap);
+        tr.appendChild(td);
+      });
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function onInputChange(e){
+  save(e.target.id, e.target.value);
+  updateAll();
+}
+
+function parseNum(v){
+  if(v === '' || v === null || typeof v === 'undefined') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function updateCellStates(){
+  machines.forEach((m,mi)=>{
+    let complete = 0, progress = 0, notStarted = 0;
+    let totalPairs = stages.length * 2;
+
+    stages.forEach((s,si)=>{
+      ['A','B'].forEach(ab=>{
+        const plan = document.getElementById(inputId(mi,si,ab,'planned'));
+        const actual = document.getElementById(inputId(mi,si,ab,'actual'));
+        const p = parseNum(plan.value);
+        const a = parseNum(actual.value);
+
+        actual.classList.remove('complete','progress');
+
+        if(p !== null && a !== null){
+          if(a >= p){
+            actual.classList.add('complete');
+            complete++;
+          }else{
+            actual.classList.add('progress');
+            progress++;
+          }
+        }else{
+          notStarted++;
+        }
+      });
+    });
+
+    const pct = totalPairs ? (complete / totalPairs) * 100 : 0;
+    document.getElementById(`progress_${mi}`).style.width = pct + '%';
+
+    const mini = document.getElementById(`statusmini_${mi}`);
+    mini.innerHTML = '';
+    const totalWidth = 120;
+    const cW = totalPairs ? Math.max(0,(complete/totalPairs)*totalWidth) : 0;
+    const pW = totalPairs ? Math.max(0,(progress/totalPairs)*totalWidth) : 0;
+    const nW = Math.max(0,totalWidth - cW - pW);
+
+    const seg1 = document.createElement('div');
+    seg1.className = 'status-seg status-complete';
+    seg1.style.width = cW + 'px';
+    const seg2 = document.createElement('div');
+    seg2.className = 'status-seg status-progress';
+    seg2.style.width = pW + 'px';
+    const seg3 = document.createElement('div');
+    seg3.className = 'status-seg status-not';
+    seg3.style.width = nW + 'px';
+    mini.append(seg1,seg2,seg3);
+  });
+}
+
+function updateKPIs(){
+  let plannedA=0, actualA=0, plannedB=0, actualB=0;
+  machines.forEach((m,mi)=>{
+    stages.forEach((s,si)=>{
+      const pA = parseNum(document.getElementById(inputId(mi,si,'A','planned')).value);
+      const aA = parseNum(document.getElementById(inputId(mi,si,'A','actual')).value);
+      const pB = parseNum(document.getElementById(inputId(mi,si,'B','planned')).value);
+      const aB = parseNum(document.getElementById(inputId(mi,si,'B','actual')).value);
+      plannedA += pA || 0;
+      actualA += aA || 0;
+      plannedB += pB || 0;
+      actualB += aB || 0;
+    });
+  });
+  document.getElementById('kpiPlannedA').textContent = plannedA.toLocaleString('en-IN');
+  document.getElementById('kpiActualA').textContent = actualA.toLocaleString('en-IN');
+  document.getElementById('kpiPlannedB').textContent = plannedB.toLocaleString('en-IN');
+  document.getElementById('kpiActualB').textContent = actualB.toLocaleString('en-IN');
+
+ document.getElementById('kpiTotalPlanned').textContent =
+      (plannedA + plannedB).toLocaleString('en-IN');
+
+  document.getElementById('kpiTotalActual').textContent =
+      (actualA + actualB).toLocaleString('en-IN');
+}
+
+function updateStatusSummary(){
+  statusSummary.innerHTML = '';
+  machines.forEach((machine,mi)=>{
+    let complete = 0, progress = 0, notStarted = 0;
+    const total = stages.length * 2;
+    stages.forEach((s,si)=>{
+      ['A','B'].forEach(ab=>{
+        const p = parseNum(document.getElementById(inputId(mi,si,ab,'planned')).value);
+        const a = parseNum(document.getElementById(inputId(mi,si,ab,'actual')).value);
+        if(p !== null && a !== null){
+          if(a >= p) complete++;
+          else progress++;
+        }else{
+          notStarted++;
+        }
+      });
+    });
+
+    const machineEl = document.createElement('div');
+    machineEl.className = 'status-machine';
+    machineEl.textContent = machine;
+
+    const bar = document.createElement('div');
+    bar.className = 'status-bar';
+    const c = document.createElement('div');
+    c.style.width = ((complete/total)*100) + '%';
+    c.style.background = '#22c55e';
+    const p = document.createElement('div');
+    p.style.width = ((progress/total)*100) + '%';
+    p.style.background = '#f59e0b';
+    const n = document.createElement('div');
+    n.style.width = ((notStarted/total)*100) + '%';
+    n.style.background = '#64748b';
+    bar.append(c,p,n);
+
+    const counts = document.createElement('div');
+    counts.className = 'status-counts';
+    counts.textContent = `C ${complete} · P ${progress} · N ${notStarted}`;
+
+    statusSummary.append(machineEl, bar, counts);
+  });
+}
+
+function applyFilters(){
+  const search = machineSearch.value.trim().toLowerCase();
+  const stageIdx = stageFilter.value;
+
+  document.querySelectorAll('[class*="stage-col-"], [class*="stage-sub-"], .stage-cell').forEach(el=>{
+    el.style.display = '';
+  });
+
+  if(stageIdx !== ''){
+    stages.forEach((s,i)=>{
+      const show = String(i) === stageIdx;
+      document.querySelectorAll('.stage-col-' + i + ', .stage-sub-' + i + ', .stage-' + i).forEach(el=>{
+        el.style.display = show ? '' : 'none';
+      });
+    });
+  }
+
+  [...tbody.querySelectorAll('tr')].forEach(tr=>{
+    const match = tr.dataset.machine.includes(search);
+    tr.style.display = match ? '' : 'none';
+  });
+}
+
+function updateDateTime(){
+  const now = new Date();
+  const text = now.toLocaleString('en-IN', {
+    day:'2-digit', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit',
+    hour12:true
+  });
+  document.getElementById('dateTime').textContent = text;
+}
+
+function exportCSV(){
+  const rows = [];
+  rows.push(['Machine','Stage','Sub-column','Planned','Actual']);
+  machines.forEach((machine,mi)=>{
+    stages.forEach((stage,si)=>{
+      ['A','B'].forEach(ab=>{
+        const planned = document.getElementById(inputId(mi,si,ab,'planned')).value || '';
+        const actual = document.getElementById(inputId(mi,si,ab,'actual')).value || '';
+        rows.push([machine,stage,ab,planned,actual]);
+      });
+    });
+  });
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'module-2 Line-6__tracker(Jitendra).csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function updateAll(){
+  updateKPIs();
+  updateCellStates();
+  updateStatusSummary();
+  applyFilters();
+}
+
+document.getElementById('clearFilters').addEventListener('click', ()=>{
+  stageFilter.value = '';
+  machineSearch.value = '';
+  applyFilters();
+});
+stageFilter.addEventListener('change', applyFilters);
+machineSearch.addEventListener('input', applyFilters);
+document.getElementById('exportBtn').addEventListener('click', exportCSV);
+
+buildStageFilter();
+buildHeader();
+buildBody();
+updateAll();
+updateDateTime();
+setInterval(updateDateTime, 1000);
+</script>
+</body>
+</html>
